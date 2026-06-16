@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid1", "top": 74.15, "left": 185.84, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -80,
+      "left": 159.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 410.8, "left": 230.4, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -84,
+      "left": -103.8,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -59.6, "left": 408.8, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -147.4,
+      "left": 211.2,
+      "rotate": 90,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bz1:2", "esp:13", "red", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "servo1:GND", "esp:GND.3", "black", [ "h-86.4", "v-240" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-240", "v-134.3" ] ],
+    [ "servo1:PWM", "esp:2", "gold", [ "h-105.6", "v-182.2" ] ],
+    [ "lcd1:GND", "esp:GND.3", "black", [ "h-28.8", "v134.4" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-38.4", "v259.3", "h-124.8" ] ],
+    [ "lcd1:SDA", "esp:21", "cyan", [ "h-19.2", "v105.8" ] ],
+    [ "lcd1:SCL", "esp:22", "blue", [ "h-9.6", "v67.5" ] ],
+    [ "rfid1:SDA", "esp:5", "cyan", [ "h0" ] ],
+    [ "rfid1:SCK", "esp:18", "yellow", [ "h-48", "v-19.2" ] ],
+    [ "rfid1:MOSI", "esp:23", "limegreen", [ "h-76.8", "v-96" ] ],
+    [ "rfid1:MISO", "esp:19", "magenta", [ "h-86.4", "v-48" ] ],
+    [ "rfid1:GND", "esp:GND.3", "black", [ "h-57.6", "v-76.8" ] ],
+    [ "rfid1:RST", "esp:4", "purple", [ "h-48", "v-28.8" ] ],
+    [ "rfid1:3.3V", "esp:3V3", "white", [ "h-86.4", "v-201.6", "h-96" ] ],
+    [ "keypad1:R1", "esp:14", "green", [ "v-28.8", "h-614.4", "v-115.2" ] ],
+    [ "keypad1:R2", "esp:27", "green", [ "v0", "h-643.6", "v-153.6" ] ],
+    [ "keypad1:R3", "esp:26", "green", [ "v9.6", "h-662.7", "v-172.8" ] ],
+    [ "keypad1:R4", "esp:25", "green", [ "v19.2", "h-681.8", "v-105.6", "h0", "v-86.4" ] ],
+    [ "keypad1:C1", "esp:33", "green", [ "v28.8", "h-700.9", "v-211.2", "h9.6" ] ],
+    [ "keypad1:C2", "esp:32", "green", [ "v38.4", "h-720", "v-230.4" ] ],
+    [ "keypad1:C3", "esp:15", "green", [ "v105.6", "h-422.55", "v-211.2" ] ],
+    [ "keypad1:C4", "esp:12", "green", [ "v115.2", "h-758.7", "v-249.6" ] ],
+    [ "btn1:1.l", "esp:GND.2", "yellow", [ "v-6.3", "h-159.7" ] ],
+    [ "btn1:2.r", "esp:16", "blue", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

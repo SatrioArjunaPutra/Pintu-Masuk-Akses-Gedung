@@ -1,0 +1,10 @@
+[wokwi]
+version = 1
+# Sesuaikan path firmware dan elf dengan folder build hasil compiler Anda (Arduino IDE / PlatformIO).
+# Contoh jika menggunakan PlatformIO:
+# firmware = '.pio/build/esp32dev/firmware.bin'
+# elf = '.pio/build/esp32dev/firmware.elf'
+
+# Contoh jika menggunakan Arduino IDE (dengan opsi build directory diatur):
+# firmware = 'build/wifi-scan.ino.bin'
+# elf = 'build/wifi-scan.ino.elf'
